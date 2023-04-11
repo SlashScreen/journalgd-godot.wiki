@@ -7,3 +7,10 @@ The entire system works on Goal events. You can register a quest event in two wa
 1. To register a goal for a specific quest, pass in the goal key like`"QuestName/GoalKey"`. 
 2. To register a goal for *all* quests, pass in the goal key alone.
 
+# Quest Steps
+
+Steps come in 3 varieties: `ALL`, `ANY`, and `BRANCH`, each defining their behavior.  
+`ALL` requires all goals to be completed.  
+`ANY` requires just one of the goals to be completed. (Optional goals are handled at the goal level.)  
+`BRANCH` allows for branching quest trees, with each goal corresponding to a different step being marked as "next".  
+The "final step" flag lets the system know that if this step is completed, that the entire quest is complete.  
