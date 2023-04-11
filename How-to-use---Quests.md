@@ -3,3 +3,7 @@ The Quest Engine is the "master" of all of the quests, keeping track of active a
 
 The quest engine will load all quest resources under a subdirectory defined in the settings on startup. It will translate all of these quests into a tree of nodes, which you shouldn't need to concern yourself with.  
 
+The entire system works on Goal events. You can register a quest event in two ways:
+1. To register a goal for a specific quest, pass in the goal key like`"QuestName/GoalKey"`. 
+2. To register a goal for *all* quests, pass in the goal key alone.
+
