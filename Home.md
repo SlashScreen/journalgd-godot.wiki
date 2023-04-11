@@ -8,5 +8,5 @@ Like with most Godot plugins, clone or download this project and drag the `addon
 
 ## PROJECT STATUS
 
-Quest engine and system - Done, untested  
+Quest engine and system - Almost done, untested. Missing branching paths.  
 Quest editor - unfinished  
