@@ -10,8 +10,31 @@ There are two main ways of interacting with the quest engine: triggering and que
 ### Querying
 
 Often, you may want to get information about an item from the quest system, or ask about its status. There are a few ways to do this.
-`get_member(path)` will get you the node representation of a part of the quest system.
-`is_member_active`
+* `get_member(path)` will get you a dictionary representation of a part of the quest system.
+```
+Goal:
+{
+    "progress": int <- how many times this event has been triggered
+    "target": int <- the amount of times to be triggered to be considered completed
+    "base_id": String
+    "ref_id": String
+    "optional": bool
+    "only_while_active": bool
+}
+Step:
+{
+    "type": StepType <- All, Any, Branch
+    "is_first_step": bool
+    "is_last_step": bool
+    "goal_keys": Array[String] <- Keys of all goals
+}
+Quest:
+{
+    "steps": Array[String] <- Names of all steps
+}
+```
+* `is_member_active` will get you whether a member is active or not.
+* `if_member_complete` will get you whether a member is complete or not. For a quest, an end step must be complete. For a step, the goals must be complete in a way defined by the step type. For goals, the internal trigger counter must be greater or equal to the target amount. 
 
 ### Triggering/Registering
 
