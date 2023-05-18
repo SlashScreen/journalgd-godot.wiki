@@ -16,8 +16,7 @@ Goal:
 {
     "progress": int <- how many times this event has been triggered
     "target": int <- the amount of times to be triggered to be considered completed
-    "base_id": String
-    "ref_id": String
+    "filter": String
     "optional": bool
     "only_while_active": bool
 }
