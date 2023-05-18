@@ -37,9 +37,18 @@ Quest:
 
 ### Triggering/Registering
 
+`register_quest_event` has different behavior based on the quest path you give it. 
+* `key_name` - Will attempt to register this on *all* quests loaded in the system.
+* 'quest_name/key_name' - Will attempt to register this on all steps in the quest.
+* 'quest_name/step_name/_step_key' - Will attempt to register a specific goal on a specific step.
 
+The `args` argument is a dictionary holding the filter for the goal condition. It's a dictionary for potential future expansion. Its shape is `{"filter":String}`.  
+
+The `undo` argument is whether it should count *down* the goal instead. This may un-complete a goal if it was already completed, but it will never un-complete a step.  
 
 ## Saving and Loading
+
+Calling `save` on the QuestEngine will return a large dictionary capturing the state of all loaded quests, plus some data about the quest engine itself. Calling `load_data` and passing in the same dictionary will return the quest tree to that state. This system is somewhat inefficient - ideally, quests that have been changed would have a "dirty" flag that would be set when changed, and it would save only if it's dirty. But I don't really feel like doing that right now.
 
 ## Writing Quests
 
@@ -47,4 +56,11 @@ When you finish writing your quest, save it to the directory defined by the proj
 
 ## UI
 
+There is no built-in UI and menu integration - that's up to you. However, there are a few signals you can hook into for user feedback: `quest_started`, `quest_complete`, `goal_updated`, and `step_updated` - when they are emitted is pretty self-explanatory. For more information, refer to the in-editor documentation. Use these combined with `get_member` to provide HUD feedback on quests. As for an in-game journal, you are intended to use the keys of the quest, steps, and goals with Godot's `tr` functionality to get any descriptions.
+
 ## Integrating With Your Game
+
+How you do it is up to you, but how *I* would do it is:
+- Have a bunch of general goal keys and events for anything that may be called more than once - for example, whenever I pick up an item, I would register an `pick_up_item` event with the item's name passed into the filter. Then, I would add a `pick_up_item` goal to some steps across the game, and set the filter to different item names as appropriate. This would only trigger anything that is looking for that filter.
+- If I need to pick up 2 kinds of items in one step, I would probably add several "channels" like `pick_up_item_1` and `pick_up_item_2` to get around the fact that all goals in a step must have a unique key.
+- Any unique goals don't have collision problems, and probably don't need to have filters or anything.
